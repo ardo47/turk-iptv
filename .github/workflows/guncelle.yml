@@ -8,6 +8,9 @@ on:
 permissions:
   contents: write
 
+env:
+  EPG_URL: ""
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -16,9 +19,19 @@ jobs:
 
       - name: Turkiye M3U listesini indir ve birlestir
         run: |
-          echo "#EXTM3U" > benim-listem.m3u
+          if [ -n "$EPG_URL" ]; then
+            echo "#EXTM3U url-tvg=\"$EPG_URL\" x-tvg-url=\"$EPG_URL\"" > benim-listem.m3u
+          else
+            echo "#EXTM3U" > benim-listem.m3u
+          fi
           curl -fsSL "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_turkey.m3u8" | grep -v "^#EXTM3U" >> benim-listem.m3u || true
           curl -fsSL "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tr.m3u" | grep -v "^#EXTM3U" >> benim-listem.m3u || true
+
+      - name: Kurdi listeyi birlestir
+        run: |
+          if [ -f kurdi.m3u ]; then
+            grep -v '^#EXTM3U' kurdi.m3u >> benim-listem.m3u || true
+          fi
 
       - name: GitHub'a kaydet
         run: |
