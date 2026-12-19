@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 group-title="Kurdi",Kanal Adi 1
+https://yayin-linki-1.m3u8
+#EXTINF:-1 group-title="Kurdi Muzik",Muzik Kanali 1
+https://yayin-linki-2.m3u8
