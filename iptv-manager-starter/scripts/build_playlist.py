@@ -1,105 +1,126 @@
-#!/usr/bin/env python3
-"""Build a clean M3U from manually approved source files.
 
-This script does not determine copyright/licensing status. Only add streams
-after checking that the broadcaster permits this form of access/use.
-"""
+#!/usr/bin/env python3
+"""Build a combined IPTV playlist from local source files."""
+
 from pathlib import Path
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+
 SOURCE_FILES = [
     ROOT / "sources" / "approved.m3u",
-    ROOT / "kurdi.m3u",  # optional legacy input; manually review before enabling
+    ROOT.parent / "kurdi.m3u",
+    ROOT.parent / "benim-listem.m3u",
 ]
-OUTPUT_DIR = ROOT / "output"
-OUTPUT_FILE = OUTPUT_DIR / "television.m3u"
 
-# Exact channel-name exclusions only. Avoid broad substring filtering of URLs.
+OUTPUT_FILE = ROOT / "output" / "television.m3u"
+
 BLOCKED_NAMES = {
-    "bein sports", "tivibu", "s sport", "exxen", "d-smart",
-    "smart spor", "tabii spor", "lig tv", "tod",
+    "bein sports",
+    "tivibu",
+    "s sport",
+    "exxen",
+    "d-smart",
+    "smart spor",
+    "tabii spor",
+    "lig tv",
+    "tod",
 }
 
-def parse_m3u(text: str):
-    """Yield (metadata lines, stream URL) records; preserve EXT* options."""
-    current = []
-    for raw in text.splitlines():
+
+def parse_playlist(content):
+    metadata = None
+
+    for raw in content.splitlines():
         line = raw.strip()
+
         if not line or line == "#EXTM3U":
             continue
-        if line.startswith("#EXTINF:"):
-            if current:
-                yield from finish(current)
-            current = [line]
-        elif current:
-            if line.startswith("#"):
-                current.append(line)
-            else:
-                current.append(line)
-                yield from finish(current)
-                current = []
-    if current:
-        yield from finish(current)
 
-def finish(block):
-    urls = [x for x in block if not x.startswith("#")]
-    if not urls:
-        return
-    url = urls[-1]
-    metadata = [x for x in block if x.startswith("#")]
-    yield metadata, url
+        if line.startswith("#EXTINF:"):
+            metadata = line
+            continue
+
+        if line.startswith("#"):
+            continue
+
+        if metadata:
+            yield metadata, line
+            metadata = None
+
 
 def channel_name(metadata):
-    extinf = next((x for x in metadata if x.startswith("#EXTINF:")), "")
-    return extinf.rsplit(",", 1)[-1].strip().casefold()
+    match = re.search(r",\s*(.*)$", metadata)
+    return match.group(1).strip().casefold() if match else ""
+
+
+def is_blocked(name):
+    normalized = re.sub(r"[^a-z0-9]+", " ", name).strip()
+    return any(
+        re.search(rf"(?<!\w){re.escape(term)}(?!\w)", normalized)
+        for term in BLOCKED_NAMES
+    )
+
 
 def main():
     records = []
     seen = set()
-    input_count = 0
+    total = 0
 
     for source in SOURCE_FILES:
         if not source.is_file():
+            print(f"Source not found: {source}")
             continue
-        text = source.read_text(encoding="utf-8", errors="replace")
-        for metadata, url in parse_m3u(text):
-            input_count += 1
+
+        print(f"Reading: {source.name}")
+
+        content = source.read_text(
+            encoding="utf-8-sig",
+            errors="replace"
+        )
+
+        for metadata, url in parse_playlist(content):
+            total += 1
             name = channel_name(metadata)
 
-            # Do not silently drop non-HTTPS URLs: flag them for manual review.
-            if not url.startswith("https://"):
-                print(f"SKIP non-HTTPS (review manually): {name} -> {url}")
+            if not name or is_blocked(name):
                 continue
-            if name in BLOCKED_NAMES:
-                print(f"SKIP excluded channel name: {name}")
+
+            if not url.lower().startswith("https://"):
                 continue
+
             if url in seen:
-                continue
-            if not metadata:
                 continue
 
             seen.add(url)
             records.append((metadata, url))
 
     if not records:
-        # Never replace a previously generated playlist with an empty file.
-        print("ERROR: no valid records found; existing output was left untouched.")
+        print("ERROR: No valid streams found.")
+        print("Existing output was not changed.")
         sys.exit(1)
 
-    lines = ["#EXTM3U"]
+    output = ["#EXTM3U"]
+
     for metadata, url in records:
-        lines.extend(metadata)
-        lines.append(url)
+        output.extend([metadata, url])
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    tmp = OUTPUT_FILE.with_suffix(".m3u.tmp")
-    tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    tmp.replace(OUTPUT_FILE)
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-    print(f"Read {input_count} records; wrote {len(records)} unique HTTPS streams.")
-    print("Note: URL reachability and broadcast rights are not verified by this build.")
+    temporary = OUTPUT_FILE.with_suffix(".tmp")
+    temporary.write_text(
+        "\n".join(output) + "\n",
+        encoding="utf-8"
+    )
+    temporary.replace(OUTPUT_FILE)
+
+    print("--------------------------------")
+    print(f"Source entries read: {total}")
+    print(f"Unique HTTPS channels: {len(records)}")
+    print(f"Output: {OUTPUT_FILE}")
+    print("--------------------------------")
+
 
 if __name__ == "__main__":
     main()
