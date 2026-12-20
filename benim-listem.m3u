@@ -284,38 +284,16 @@ https://tjktv-live.tjk.org/tjktv2/tjktv2.m3u8
 https://live.artidijitalmedya.com/artidijital_tontv/tontv/playlist.m3u8
 #EXTINF:-1 tvg-id="24TV.tr@SD",TR24 TV (720p) [Not 24/7]
 https://tv.ensonhaber.com/tv24/tv24.m3u8
-#EXTINF:-1 tvg-id="TRT1.tr@HD",TRT 1 (1440p)
-https://tv-trt1.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRT2.tr@SD",TRT 2 (1440p) [Geo-blocked]
-https://tv-trt2.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRTArabi.tr@SD",TRT Arabi (1080p) [Not 24/7]
-https://tv-trtarabi.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRTAvaz.tr@SD",TRT Avaz (720p)
-https://tv-trtavaz.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTBelgesel.tr@SD",TRT Belgesel (720p)
 https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRTCocuk.tr@SD",TRT Cocuk (1440p)
-https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTDiyanetCocuk.tr@SD",TRT Diyanet Çocuk (720p)
 https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRTEBA.tr@SD",TRT EBA Ortaokul (720p)
-https://tv-e-okul01.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTGenc.tr@SD",TRT Genc (1440p) [Geo-blocked]
 https://tv-trtgenc.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRTHaber.tr@SD",TRT Haber (720p)
-https://tv-trthaber.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRTKurdi.tr@SD",TRT Kurdî (720p)
-https://tv-trtkurdi.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRTMuzik.tr@SD",TRT Müzik (720p)
-https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRTSpor.tr@SD",TRT Spor (1440p) [Geo-blocked]
-https://tv-trtspor1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTSporYildiz.tr@SD",TRT Spor Yildiz (1440p) [Geo-blocked]
 https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor
 #EXTINF:-1 tvg-id="TRTTurk.tr@SD",TRT Turk (540p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/trt_turk/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="TRTTurk.tr@SD",TRT Türk (720p)
-https://tv-trtturk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTWorld.tr@SD",TRT World (720p)
 https://mumbai-edge.smartplaytv.in/TRTWorld/index.m3u8
 #EXTINF:-1 tvg-id="TRTWorld.tr@SD",TRT World (576p)
@@ -323,8 +301,6 @@ https://cdn.pishow.tv/ott/live/266/master.m3u8
 #EXTINF:-1 tvg-id="TRTWorld.tr@SD",TRT World (576p)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36
 https://fta.ektv.in/live/416/master.m3u8
-#EXTINF:-1 tvg-id="TRTWorld.tr@SD",TRT World (1080p) [Not 24/7]
-https://tv-trtworld.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TurkHaberTV.tr@SD",TürkHaber (1080p)
 https://edge.taksimbilisim.com/turkhaber/bant1/playlist.m3u8
 #EXTINF:-1 tvg-id="TV1.tr@SD",TV 1 (720p)
@@ -390,71 +366,31 @@ https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8
 https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8
 #EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Sterk TV
 https://5dab1db4b25fe.streamlock.net/sterk/sterktv/chunklist_w558585070.m3u8
-
-#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Med Muzik TV
-http://54.36.110.140/live3/live3.m3u8
-
 #EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Ronahi TV
 https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8
-
 #EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",JIN TV
 https://live.jintv.org/medialive/jintv.m3u8
-
-#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Zarok TV
-https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8
-
 #EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Welat TV
 https://stream.badinan.xyz/welat/tv/chunklist_w1721419603.m3u8
-
 #EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Nubar TV
 http://stream.nubar.tv:1935/private/NUBARtv/playlist.m3u8
-
 #EXTINF:-1 tvg-id="TRTKurdi.tr" group-title="Kurdi - TV",TRT Kurdi (1440p)
 https://tv-trtkurdi.medya.trt.com.tr/master_1440.m3u8
-
 #EXTINF:-1 tvg-id="TRTKurdi.tr" group-title="Kurdi - TV",TRT Kurdi (720p)
 https://tv-trtkurdi.medya.trt.com.tr/master_720.m3u8
-
 #EXTINF:-1 tvg-id="Rudaw.iq" group-title="Kurdi - TV",Rudaw TV (Master)
 https://live.rudaw.net/hls/rudaw-tv/master.m3u8
-
 #EXTINF:-1 tvg-id="Rudaw.iq" group-title="Kurdi - TV",Rudaw TV (1080p)
 http://live.rudaw.net/hls/rudaw-tv/stream_1080p.m3u8
-
 #EXTINF:-1 tvg-id="K24.iq" group-title="Kurdi - TV",Kurdistan24 (720p)
 https://d1x82nydcxndze.cloudfront.net/live/index_720p25.m3u8
-
 #EXTINF:-1 tvg-id="K24.iq" group-title="Kurdi - TV",Kurdistan24 (FHD)
 https://hlspackager.akamaized.net/live/DB/K24/HLS/K24-avc1_2500000=10002,mp4a_128000=20000.m3u8
-
 #EXTINF:-1 tvg-id="NRT.iq" group-title="Kurdi - TV",NRT HD
 https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD-avc1_2500000=10002,mp4a_128000=20000.m3u8
-
 #EXTINF:-1 tvg-id="Kurdsat.iq" group-title="Kurdi - TV",Kurdsat HD
 https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8
-
 #EXTINF:-1 tvg-id="" group-title="Kurdi - TV",Iraqia Kurdish
 https://imn-live.esite-lab.com/hls/iraqia-kurdish
-
 #EXTINF:-1 tvg-id="" group-title="Kurdi - TV",Denge TV
 https://dengetv.ozelip.com:3143/live/dengelive.m3u8
-#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Sterk TV (eski)
-https://5dab1db4b25fe.streamlock.net/sterk/sterktv/chunklist_w558585070.m3u8
-
-#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Med Muzik TV (eski)
-http://54.36.110.140/live3/live3.m3u8
-
-#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Ronahi TV (eski)
-https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8
-
-#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",JIN TV
-https://live.jintv.org/medialive/jintv.m3u8
-
-#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Zarok TV
-https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8
-
-#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Welat TV
-https://stream.badinan.xyz/welat/tv/chunklist_w1721419603.m3u8
-
-#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Nubar TV
-http://stream.nubar.tv:1935/private/NUBARtv/playlist.m3u8
