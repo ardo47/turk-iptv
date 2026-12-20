@@ -33,10 +33,6 @@ jobs:
             grep -v '^#EXTM3U' kurdi.m3u >> benim-listem.m3u || true
           fi
 
-      - name: Bozuk TRT Belgesel satirini temizle
-        run: |
-          sed -i '/TRT Belgesel/{N;/tv-trtbelgesel-dai\.medya\.trt\.com\.tr\/master\.m3u8/d;}' benim-listem.m3u
-
       - name: GitHub'a kaydet
         run: |
           git config user.name "github-actions[bot]"
