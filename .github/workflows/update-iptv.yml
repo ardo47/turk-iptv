@@ -2,8 +2,16 @@
 name: IPTV Manager - Daily Update
 
 on:
+  push:
+    branches:
+      - iptv-manager-v1
+    paths:
+      - "iptv-manager-starter/**"
+      - ".github/workflows/update-iptv.yml"
+
   schedule:
     - cron: "0 2 * * *"
+
   workflow_dispatch:
 
 permissions:
@@ -15,11 +23,15 @@ concurrency:
 
 jobs:
   build:
+    name: Build Free IPTV Playlist
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: iptv-manager-v1
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -30,12 +42,22 @@ jobs:
         run: |
           python iptv-manager-starter/scripts/build_playlist.py
 
-      - name: Save generated playlist
+      - name: Verify generated playlist
+        run: |
+          test -s iptv-manager-starter/output/television.m3u
+          grep -q '^#EXTM3U' iptv-manager-starter/output/television.m3u
+          echo "Playlist verification successful."
+
+      - name: Commit updated playlist
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add iptv-manager-starter/output/
-          if ! git diff --cached --quiet; then
-            git commit -m "Update IPTV Manager playlist"
-            git push
+
+          git add iptv-manager-starter/output/television.m3u
+
+          if git diff --cached --quiet; then
+            echo "No playlist changes."
+          else
+            git commit -m "Update IPTV playlist"
+            git push origin HEAD:iptv-manager-v1
           fi
