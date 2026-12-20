@@ -50,3 +50,23 @@ https://imn-live.esite-lab.com/hls/iraqia-kurdish
 
 #EXTINF:-1 tvg-id="" group-title="Kurdi - TV",Denge TV
 https://dengetv.ozelip.com:3143/live/dengelive.m3u8
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Sterk TV (eski)
+https://5dab1db4b25fe.streamlock.net/sterk/sterktv/chunklist_w558585070.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Med Muzik TV (eski)
+http://54.36.110.140/live3/live3.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Ronahi TV (eski)
+https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",JIN TV
+https://live.jintv.org/medialive/jintv.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Zarok TV
+https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Welat TV
+https://stream.badinan.xyz/welat/tv/chunklist_w1721419603.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Nubar TV
+http://stream.nubar.tv:1935/private/NUBARtv/playlist.m3u8
