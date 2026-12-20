@@ -33,6 +33,10 @@ jobs:
             grep -v '^#EXTM3U' kurdi.m3u >> benim-listem.m3u || true
           fi
 
+      - name: Sifreli ve pay-TV kanallarini temizle
+        run: |
+          sed -i -E '/(beIN|BEIN|Tivibu|S Sport|Exxen|D-Smart|Smart Spor|Tabii Spor|Lig TV)/{N;d;}' benim-listem.m3u
+
       - name: GitHub'a kaydet
         run: |
           git config user.name "github-actions[bot]"
