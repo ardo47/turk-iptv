@@ -1,5 +1,52 @@
 #EXTM3U
-#EXTINF:-1 group-title="Kurdi",Kanal Adi 1
-https://yayin-linki-1.m3u8
-#EXTINF:-1 group-title="Kurdi Muzik",Muzik Kanali 1
-https://yayin-linki-2.m3u8
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Sterk TV
+https://5dab1db4b25fe.streamlock.net/sterk/sterktv/chunklist_w558585070.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Med Muzik TV
+http://54.36.110.140/live3/live3.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Ronahi TV
+https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",JIN TV
+https://live.jintv.org/medialive/jintv.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Zarok TV
+https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Welat TV
+https://stream.badinan.xyz/welat/tv/chunklist_w1721419603.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - Avrupa/Diaspora",Nubar TV
+http://stream.nubar.tv:1935/private/NUBARtv/playlist.m3u8
+
+#EXTM3U
+#EXTINF:-1 tvg-id="TRTKurdi.tr" group-title="Kurdi - TV",TRT Kurdi (1440p)
+https://tv-trtkurdi.medya.trt.com.tr/master_1440.m3u8
+
+#EXTINF:-1 tvg-id="TRTKurdi.tr" group-title="Kurdi - TV",TRT Kurdi (720p)
+https://tv-trtkurdi.medya.trt.com.tr/master_720.m3u8
+
+#EXTINF:-1 tvg-id="Rudaw.iq" group-title="Kurdi - TV",Rudaw TV (Master)
+https://live.rudaw.net/hls/rudaw-tv/master.m3u8
+
+#EXTINF:-1 tvg-id="Rudaw.iq" group-title="Kurdi - TV",Rudaw TV (1080p)
+http://live.rudaw.net/hls/rudaw-tv/stream_1080p.m3u8
+
+#EXTINF:-1 tvg-id="K24.iq" group-title="Kurdi - TV",Kurdistan24 (720p)
+https://d1x82nydcxndze.cloudfront.net/live/index_720p25.m3u8
+
+#EXTINF:-1 tvg-id="K24.iq" group-title="Kurdi - TV",Kurdistan24 (FHD)
+https://hlspackager.akamaized.net/live/DB/K24/HLS/K24-avc1_2500000=10002,mp4a_128000=20000.m3u8
+
+#EXTINF:-1 tvg-id="NRT.iq" group-title="Kurdi - TV",NRT HD
+https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD-avc1_2500000=10002,mp4a_128000=20000.m3u8
+
+#EXTINF:-1 tvg-id="Kurdsat.iq" group-title="Kurdi - TV",Kurdsat HD
+https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - TV",Iraqia Kurdish
+https://imn-live.esite-lab.com/hls/iraqia-kurdish
+
+#EXTINF:-1 tvg-id="" group-title="Kurdi - TV",Denge TV
+https://dengetv.ozelip.com:3143/live/dengelive.m3u8
