@@ -396,6 +396,8 @@ http://edge01.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8
 http://edge01.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_2/index.m3u8
 #EXTINF:-1 tvg-id="beINSports3Turk.tr@SD",beIN Sports 3 Turk (1080p)
 http://edge01.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_3/index.m3u8
+#EXTINF:-1 tvg-id="beINSports4Turk.tr@SD",beIN Sports 4 Turk (1080p)
+http://edge01.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_4/index.m3u8
 #EXTINF:-1 group-title="Kurdi",Kanal Adi 1
 https://yayin-linki-1.m3u8
 #EXTINF:-1 group-title="Kurdi Muzik",Muzik Kanali 1
