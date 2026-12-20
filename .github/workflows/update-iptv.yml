@@ -1,107 +1,41 @@
-name: IPTV Liste Guncelleyici
+
+name: IPTV Manager - Daily Update
 
 on:
   schedule:
-    - cron: '0 2 * * *'
+    - cron: "0 2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-env:
-  EPG_URL: ""
+concurrency:
+  group: iptv-manager-build
+  cancel-in-progress: false
 
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Depoyu indir
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Python kur
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
-      - name: Listeleri indir, birlestir ve guvenle filtrele
+      - name: Build IPTV playlist
         run: |
-          python3 - <<'EOF'
-          import os
-          import re
-          import urllib.request
+          python iptv-manager-starter/scripts/build_playlist.py
 
-          sources = [
-              "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_turkey.m3u8",
-              "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tr.m3u",
-          ]
-
-          # Sadece resmi/ucretsiz yayinlari birakmak icin engellenecek kelimeler
-          blocked_pattern = re.compile(
-              r"(beIN|Tivibu|S\s*Sport|Exxen|D-Smart|Smart\s*Spor|Tabii\s*Spor|Lig\s*TV|TOD)",
-              re.IGNORECASE,
-          )
-
-          epg_url = os.environ.get("EPG_URL", "").strip()
-          header = f'#EXTM3U url-tvg="{epg_url}" x-tvg-url="{epg_url}"' if epg_url else "#EXTM3U"
-
-          def parse_blocks(text):
-              blocks = []
-              current = []
-              for raw_line in text.splitlines():
-                  line = raw_line.strip()
-                  if not line or line.startswith("#EXTM3U"):
-                      continue
-                  if line.startswith("#EXTINF"):
-                      if current:
-                          blocks.append(current)
-                      current = [line]
-                  else:
-                      if current:
-                          current.append(line)
-                          # HTTP/HTTPS/RTMP gibi yayin linki geldiginde blogu kapat
-                          if not line.startswith("#"):
-                              blocks.append(current)
-                              current = []
-              if current:
-                  blocks.append(current)
-              return blocks
-
-          all_text = []
-          for url in sources:
-              try:
-                  with urllib.request.urlopen(url, timeout=30) as resp:
-                      all_text.append(resp.read().decode("utf-8", errors="ignore"))
-              except Exception as e:
-                  print(f"Uyari: {url} indirilemedi ({e})")
-
-          if os.path.isfile("kurdi.m3u"):
-              with open("kurdi.m3u", "r", encoding="utf-8", errors="ignore") as f:
-                  all_text.append(f.read())
-
-          output_lines = [header]
-          seen_urls = set()
-
-          for text in all_text:
-              for block in parse_blocks(text):
-                  block_str = "\n".join(block)
-                  if blocked_pattern.search(block_str):
-                      continue
-                  # Son satir genelde yayin URL'sidir; tekrar eden linkleri ele
-                  stream_url = block[-1]
-                  if stream_url.startswith("#") or stream_url in seen_urls:
-                      continue
-                  seen_urls.add(stream_url)
-                  output_lines.extend(block)
-
-          with open("benim-listem.m3u", "w", encoding="utf-8") as f:
-              f.write("\n".join(output_lines) + "\n")
-
-          print(f"Toplam {len(seen_urls)} benzersiz kanal kaydedildi.")
-          EOF
-
-      - name: GitHub'a kaydet
+      - name: Save generated playlist
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add benim-listem.m3u
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Otomatik liste guncellemesi" && git push)
+          git add iptv-manager-starter/output/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update IPTV Manager playlist"
+            git push
+          fi
